@@ -15,6 +15,15 @@
 
 ---
 
+## Novedades de la versión 2.1.0
+
+- **Licencia con tu cuenta de miwn.net (gratis).** La primera vez que abres SmartKeys sale **ACTIVA SMARTKEYS**: pega tu llave (`SK-XXXX-XXXX-XXXX-XXXX`). La encuentras en [miwn.net](https://miwn.net/#descargas), en **Descargas**, entrando con tu cuenta (también en *Mi cuenta*). Cada llave sirve en **2 computadoras**.
+- **Funciona sin internet.** Al activar, miwn.net manda una constancia firmada (Ed25519) para *esta* computadora; SmartKeys la comprueba sin conexión. Con internet se confirma sola cada semana; si pasan 30 días sin conectarse, pide conectarse una vez (**REINTENTAR**). Copiar los archivos a otra computadora no sirve: el código de la computadora no coincide.
+- **Tocando el logo** ves tu licencia y puedes **LIBERAR ESTA COMPUTADORA** (para usar la llave en otra). También se liberan desde *Mi cuenta* en miwn.net.
+- Sin licencia, SmartKeys no suena ni manda MIDI. Todas las instancias abiertas en el DAW comparten la misma licencia; el audio sólo lee un atómico (sin bloqueos).
+- Qué se guarda: `~/Library/Application Support/MIWN/SmartKeys/license.json` (Mac) o `%APPDATA%\MIWN\SmartKeys\license.json` (Windows), con tu llave y la constancia. A miwn.net sólo se manda la llave, un hash del identificador de la computadora, su nombre y el sistema.
+- Código: `Source/License.*` (y la pantalla `LicensePanel` en `PluginEditor`); verificación Ed25519 con [Monocypher](https://monocypher.org) 4.0.2 (CC0 / BSD-2) en `Source/ThirdParty/monocypher`. Pruebas: `SmartKeysLicenseTests`. Para compilar sin licencia (pruebas): `-DSMARTKEYS_LICENSE_CHECK=OFF`.
+
 ## Novedades de la versión 2.0.4
 
 - **Más baterías y troceadores fuera de la lista**, revisando la lista de instrumentos de una Mac de verdad: los **Beatmaker** y **Virtual Drummer** de UJAM (BM-DOPE, BM-EPIC, VD-SOLID…) y los **troceadores de samples**, donde cada tecla toca un trozo y no un acorde (ChopBeast, y los que dicen *chop, chopper, slice*). Los demás instrumentos de esa Mac siguen: Kontakt, LABS, Vaults, Orbital, Riot, Splice INSTRUMENT, chipsynth C64, PAPU, PolyMAX, y las guitarras, bajos y sintes de UJAM.

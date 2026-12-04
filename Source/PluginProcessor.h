@@ -49,6 +49,7 @@
 #include "SystemMicInput.h"
 #include "ChordMidiPort.h"
 #include "HostedInstrument.h"
+#include "License.h"
 #include "Presets.h"
 
 namespace ParamIDs
@@ -258,6 +259,9 @@ private:
 
     //==========================================================================
     juce::AudioProcessorValueTreeState apvts;
+
+    // 2.1: licencia (compartida por todas las instancias). Sin licencia no suena ni manda MIDI.
+    juce::SharedResourcePointer<smartkeys::license::LicenseManager> license;
 
     std::atomic<float>* pRootKey     = nullptr;
     std::atomic<float>* pScale       = nullptr;

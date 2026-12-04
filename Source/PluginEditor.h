@@ -13,6 +13,7 @@
 #include "PluginProcessor.h"
 #include "UiCommon.h"
 #include "ComputerKeyboard.h"
+#include "License.h"
 
 namespace smartkeys::ui
 {
@@ -295,6 +296,34 @@ private:
 };
 
 //==============================================================================
+// 2.1: «Activa SmartKeys» (encima de todo). Sin licencia no se puede cerrar: hay que pegar la
+// llave gratis de miwn.net. Con licencia se abre tocando el logo: ver la llave y liberar esta computadora.
+class LicensePanel : public juce::Component
+{
+public:
+    LicensePanel();
+    void setManager (smartkeys::license::LicenseManager& m) { manager = &m; }
+    void paint (juce::Graphics&) override;
+    void resized() override;
+    void mouseDown (const juce::MouseEvent&) override;
+    bool keyPressed (const juce::KeyPress&) override;
+
+    void refresh();          // cuando cambia la licencia (lo llama el temporizador del editor)
+    void showInfo();         // con licencia: abrir desde el logo
+    void close();
+    bool isBlocking() const;
+
+private:
+    juce::Rectangle<int> getCard() const;
+    smartkeys::license::LicenseManager* manager = nullptr;
+    juce::String title, text, status;
+    bool statusIsError = false;
+    juce::TextEditor keyEditor;
+    juce::TextButton primaryButton, secondaryButton;
+    juce::HyperlinkButton link;
+};
+
+//==============================================================================
 // Pantalla LED del acorde / nota
 class ChordDisplay : public juce::Component
 {
@@ -444,6 +473,17 @@ private:
 
     // Encima de todo: guardar / borrar preset
     smartkeys::ui::PresetDialog presetDialog;
+
+    // 2.1: licencia (la comparten todas las instancias del proceso) y su pantalla
+    juce::SharedResourcePointer<smartkeys::license::LicenseManager> license;
+    smartkeys::ui::LicensePanel licensePanel;
+    struct LogoButton : public juce::Button
+    {
+        LogoButton() : juce::Button ("Licencia") {}
+        void paintButton (juce::Graphics&, bool, bool) override {}   // el logo ya está dibujado debajo
+    } logoButton;
+    uint32_t shownLicenseChange = ~0u;
+    bool licenseWasLicensed = false;
 
     // Vista SYNTH: la interfaz del plugin (su dueño es la ranura; aquí sólo se muestra)
     HostedView hostedView;

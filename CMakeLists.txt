@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(SmartKeys VERSION 2.0.4 LANGUAGES C CXX)
+project(SmartKeys VERSION 2.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -17,6 +17,9 @@ if(APPLE AND NOT CMAKE_OSX_ARCHITECTURES)
 endif()
 
 option(SMARTKEYS_BUILD_TESTS "Compilar las pruebas del motor DSP" OFF)
+# 2.1: licencia (llave gratis de miwn.net). Las pruebas de integración la apagan (-DSMARTKEYS_LICENSE_CHECK=OFF)
+# para que el VST3 de prueba suene sin activar; los instaladores siempre la llevan.
+option(SMARTKEYS_LICENSE_CHECK "Pedir la llave de licencia de miwn.net" ON)
 option(SMARTKEYS_COPY_AFTER_BUILD
        "Copiar el plugin a las carpetas de plugins del usuario al compilar (borra antes la versión anterior)" OFF)
 
@@ -67,6 +70,10 @@ endif()
 # 2.0.2: el teclado de la computadora como teclado de notas, también con el foco en la interfaz
 # del plugin cargado (monitor de eventos en macOS; estado de las teclas en Windows y Linux)
 set(SMARTKEYS_KEYBOARD_SOURCES Source/ComputerKeyboard.cpp)
+# 2.1: licencia + Ed25519 (Monocypher 4.0.2, CC0 / BSD-2: Source/ThirdParty/monocypher/LICENCE.md)
+set(SMARTKEYS_LICENSE_SOURCES Source/License.cpp
+    Source/ThirdParty/monocypher/monocypher.c
+    Source/ThirdParty/monocypher/monocypher-ed25519.c)
 if(APPLE)
     list(APPEND SMARTKEYS_KEYBOARD_SOURCES Source/ComputerKeyboard_mac.mm)
 endif()
@@ -127,8 +134,14 @@ target_sources(SmartKeys PRIVATE
     ${SMARTKEYS_MIC_SOURCES}
     ${SMARTKEYS_PORT_SOURCES}
     ${SMARTKEYS_HOST_SOURCES}
-    ${SMARTKEYS_KEYBOARD_SOURCES})
+    ${SMARTKEYS_KEYBOARD_SOURCES}
+    ${SMARTKEYS_LICENSE_SOURCES})
 target_include_directories(SmartKeys PRIVATE Source)
+if(SMARTKEYS_LICENSE_CHECK)
+    target_compile_definitions(SmartKeys PRIVATE SMARTKEYS_LICENSE_CHECK=1)
+else()
+    target_compile_definitions(SmartKeys PRIVATE SMARTKEYS_LICENSE_CHECK=0)
+endif()
 
 target_compile_definitions(SmartKeys PUBLIC
     JUCE_WEB_BROWSER=0
@@ -199,6 +212,20 @@ if(SMARTKEYS_BUILD_TESTS)
     if(APPLE)
         target_link_libraries(SmartKeysTests PRIVATE "-framework CoreAudio" "-framework AVFoundation")
     endif()
+
+    # 2.1: licencia (llaves, tokens Ed25519, código de la computadora), sin internet
+    juce_add_console_app(SmartKeysLicenseTests PRODUCT_NAME "SmartKeysLicenseTests")
+    target_sources(SmartKeysLicenseTests PRIVATE Tests/LicenseTests.cpp ${SMARTKEYS_LICENSE_SOURCES})
+    target_include_directories(SmartKeysLicenseTests PRIVATE Source)
+    target_compile_definitions(SmartKeysLicenseTests PRIVATE
+        JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_STANDALONE_APPLICATION=1 SMARTKEYS_LICENSE_CHECK=1)
+    target_link_libraries(SmartKeysLicenseTests
+        PRIVATE
+            juce::juce_core
+            juce::juce_events
+        PUBLIC
+            juce::juce_recommended_config_flags
+            juce::juce_recommended_warning_flags)
 endif()
 
 #-------------------------------------------------------------------------------

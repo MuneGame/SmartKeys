@@ -52,6 +52,13 @@
 #  2.0.4 — también fuera los Beatmaker / Virtual Drummer de UJAM y los troceadores
 #  de samples (ChopBeast…), con la lista de instrumentos de una Mac de verdad.
 #
+#  2.1.0 — licencia: la llave gratis que viene con la cuenta de miwn.net (máx. 2
+#  computadoras, token Ed25519 que se verifica sin internet). Las pruebas de
+#  integración compilan el VST3 sin pedir licencia (-DSMARTKEYS_LICENSE_CHECK=OFF);
+#  SmartKeysLicenseTests prueba llaves y tokens. La Release lleva además
+#  SmartKeys.zip (los dos instaladores): miwn.net descarga
+#  releases/latest/download/SmartKeys.zip, así que siempre da la última versión.
+#
 #  Se ejecuta en cada push a main o manualmente desde la pestaña "Actions".
 #  Los instaladores se publican en la Release v<versión> y en la rama "installers".
 # ==============================================================================
@@ -66,7 +73,7 @@ permissions:
   contents: write
 
 env:
-  SK_VERSION: "2.0.4"
+  SK_VERSION: "2.1.0"
 
 jobs:
   macos:
@@ -281,13 +288,17 @@ jobs:
         run: |
           set -o pipefail
           cmake -S . -B build-mic -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=x86_64 \
-                -DSMARTKEYS_BUILD_MIC_PROBE=ON -DSMARTKEYS_BUILD_HOST_TESTS=ON -DSMARTKEYS_BUILD_TESTS=ON 2>&1 | tee build-mic.txt
-          cmake --build build-mic --target SmartKeys_VST3 SmartKeysMicProbe SmartKeysHostTests SmartKeysTests \
+                -DSMARTKEYS_BUILD_MIC_PROBE=ON -DSMARTKEYS_BUILD_HOST_TESTS=ON -DSMARTKEYS_BUILD_TESTS=ON \
+                -DSMARTKEYS_LICENSE_CHECK=OFF 2>&1 | tee build-mic.txt
+          cmake --build build-mic --target SmartKeys_VST3 SmartKeysMicProbe SmartKeysHostTests SmartKeysTests SmartKeysLicenseTests \
                 SmartKeysTestSynth_VST3 SmartKeysTestSynth_AU SmartKeysTestFx_VST3 SmartKeysTestFx_AU SmartKeysCatalogTests \
                 SmartKeysEditorTests 2>&1 | tee -a build-mic.txt
 
       - name: Pruebas del núcleo
         run: ./build-mic/SmartKeysTests_artefacts/Release/SmartKeysTests | tail -n 5
+
+      - name: Pruebas de la licencia (llaves, tokens Ed25519, código de la computadora)
+        run: ./build-mic/SmartKeysLicenseTests_artefacts/Release/SmartKeysLicenseTests
 
       - name: Instrumento y efecto de prueba registrados como Audio Unit (auval)
         run: |
@@ -443,7 +454,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          cmake -B build-host -A x64 -DSMARTKEYS_BUILD_HOST_TESTS=ON -DSMARTKEYS_COPY_AFTER_BUILD=OFF 2>&1 | tee build-win.txt
+          cmake -B build-host -A x64 -DSMARTKEYS_BUILD_HOST_TESTS=ON -DSMARTKEYS_COPY_AFTER_BUILD=OFF -DSMARTKEYS_LICENSE_CHECK=OFF 2>&1 | tee build-win.txt
           cmake --build build-host --config Release --parallel --target SmartKeys_VST3 SmartKeysTestSynth_VST3 SmartKeysTestFx_VST3 SmartKeysHostTests SmartKeysCatalogTests SmartKeysEditorTests 2>&1 | tee -a build-win.txt
 
       - name: Ventana de SmartKeys — VIEW SYNTH con el instrumento dentro (VST3 en VST3)
@@ -517,6 +528,12 @@ jobs:
           path: dist
           merge-multiple: true
 
+      - name: SmartKeys.zip (los dos instaladores; lo descarga miwn.net)
+        run: |
+          cd dist
+          zip -q -9 SmartKeys.zip "SmartKeys-$SK_VERSION-macOS.pkg" "SmartKeys-$SK_VERSION-Windows-Setup.exe"
+          ls -la
+
       - name: Release v${{ env.SK_VERSION }} (página de descargas del repositorio)
         run: |
           ls -la dist
@@ -524,6 +541,8 @@ jobs:
           NOTES="Instaladores de SmartKeys $SK_VERSION (MIWN) compilados y probados automáticamente (commit ${GITHUB_SHA::7}).
           - macOS: SmartKeys-$SK_VERSION-macOS.pkg (Apple Silicon + Intel; VST3, AU y Standalone)
           - Windows: SmartKeys-$SK_VERSION-Windows-Setup.exe (VST3 y Standalone)
+          - SmartKeys.zip: los dos instaladores juntos (lo que descarga miwn.net)
+          2.1.0: SmartKeys pide la llave gratis de tu cuenta de miwn.net la primera vez (sirve en 2 computadoras; funciona sin internet y se confirma sola cada semana). Tocando el logo ves tu licencia y puedes liberar esta computadora.
           2.0.4: la lista de instrumentos también deja fuera los Beatmaker / Virtual Drummer de UJAM (BM-DOPE, VD-SOLID…) y los troceadores de samples (ChopBeast…: cada tecla toca un trozo, no un acorde).
           2.0.3: la búsqueda de instrumentos sólo ofrece los que tocan acordes (sintes, pianos, samplers como Kontakt, cuerdas, bajos…): fuera baterías, cajas de ritmos, percusiones (Battery, Addictive Drums, EZdrummer, XO, Kick…) y reproductores de loops y samples ya hechos (Arcade, Stylus RMX, Serato Sample…); la percusión afinada (marimba, vibráfono) sigue.
           2.0.2: la interfaz del instrumento cargado se ve DENTRO de la ventana de SmartKeys (VIEW: SMARTKEYS / SYNTH; la ventana toma su tamaño y sigue su zoom; cambiar de vista es instantáneo y no corta el sonido); el teclado de la computadora sigue tocando acordes aunque toques una perilla o elijas un preset en el plugin; la búsqueda sólo ofrece sintes, samplers y romplers (fuera AGridder, Element, patchers, utilidades MIDI / de ruteo y lo que no tenga salida de audio); un doble clic en una perilla la devuelve a su valor por defecto como un solo cambio para el DAW.

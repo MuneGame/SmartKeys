@@ -1670,6 +1670,226 @@ void PresetDialog::paint (juce::Graphics& g)
     }
 }
 
+//==============================================================================
+// 2.1: LICENCIA
+LicensePanel::LicensePanel()
+{
+    setWantsKeyboardFocus (true);
+
+    keyEditor.setFont (juce::Font (juce::FontOptions (juce::Font::getDefaultMonospacedFontName(), 17.0f, juce::Font::bold)));
+    keyEditor.setJustification (juce::Justification::centred);
+    keyEditor.setIndents (10, 8);
+    keyEditor.setColour (juce::TextEditor::backgroundColourId, Colours::softPanel);
+    keyEditor.setColour (juce::TextEditor::textColourId, Colours::text);
+    keyEditor.setColour (juce::TextEditor::outlineColourId, Colours::border);
+    keyEditor.setColour (juce::TextEditor::focusedOutlineColourId, Colours::accent);
+    keyEditor.setColour (juce::TextEditor::highlightColourId, Colours::accent.withAlpha (0.25f));
+    keyEditor.setColour (juce::CaretComponent::caretColourId, Colours::accent);
+    keyEditor.setTextToShowWhenEmpty ("SK-XXXX-XXXX-XXXX-XXXX", Colours::disabled);
+    keyEditor.setInputRestrictions (48);
+    keyEditor.onReturnKey = [this] { primaryButton.triggerClick(); };
+    addAndMakeVisible (keyEditor);
+
+    primaryButton.setToggleState (true, juce::dontSendNotification);   // botón principal (rosa)
+    for (auto* b : { &primaryButton, &secondaryButton })
+    {
+        b->getProperties().set (fontSizeProperty, 12.0f);
+        b->setWantsKeyboardFocus (false);
+        b->setMouseClickGrabsKeyboardFocus (false);
+        addAndMakeVisible (*b);
+    }
+
+    primaryButton.onClick = [this]
+    {
+        if (manager == nullptr || manager->isBusy())
+            return;
+        using S = smartkeys::license::LicenseManager::State;
+        switch (manager->getState())
+        {
+            case S::licensed:       close(); break;
+            case S::needsInternet:  manager->refresh(); break;
+            case S::checking:
+            case S::needsKey:       manager->activate (keyEditor.getText()); break;
+        }
+        refresh();
+    };
+    secondaryButton.onClick = [this]
+    {
+        if (manager == nullptr || manager->isBusy())
+            return;
+        if (manager->getState() == smartkeys::license::LicenseManager::State::licensed)
+            manager->deactivate();
+        else
+            juce::URL (smartkeys::license::kGetKeyUrl).launchInDefaultBrowser();
+        refresh();
+    };
+
+    link.setFont (makeFont (11.5f, true), false, juce::Justification::centredLeft);
+    link.setColour (juce::HyperlinkButton::textColourId, Colours::accent);
+    addAndMakeVisible (link);
+}
+
+juce::Rectangle<int> LicensePanel::getCard() const
+{
+    return getLocalBounds().withSizeKeepingCentre (500, 262);
+}
+
+bool LicensePanel::isBlocking() const
+{
+    return manager != nullptr && ! manager->isLicensed();
+}
+
+void LicensePanel::showInfo()
+{
+    refresh();
+    setVisible (true);
+    toFront (false);
+    grabKeyboardFocus();
+}
+
+void LicensePanel::close()
+{
+    if (isBlocking())
+        return;   // sin licencia no se puede cerrar
+    setVisible (false);
+    if (auto* content = getParentComponent())
+        if (auto* editor = content->getParentComponent())
+            editor->grabKeyboardFocus();
+}
+
+void LicensePanel::refresh()
+{
+    if (manager == nullptr)
+        return;
+    using S = smartkeys::license::LicenseManager::State;
+    const auto state = manager->getState();
+    const bool busy = manager->isBusy();
+    const auto msg = manager->getMessage();
+    statusIsError = false;
+    status = msg;
+
+    switch (state)
+    {
+        case S::licensed:
+        {
+            title = u8 ("LICENCIA DE SMARTKEYS");
+            const auto holder = manager->getHolder();
+            text = u8 ("SmartKeys está activado en esta computadora") + (holder.isNotEmpty() ? u8 (" a nombre de ") + holder : juce::String())
+                 + u8 (". Tu llave sirve en ") + juce::String (juce::jmax (1, manager->getMaxDevices())) + u8 (" computadoras.");
+            keyEditor.setText (manager->getKey(), false);
+            keyEditor.setReadOnly (true);
+            primaryButton.setButtonText (u8 ("CERRAR"));
+            secondaryButton.setButtonText (u8 ("LIBERAR ESTA COMPUTADORA"));
+            link.setButtonText (u8 ("Ver mis computadoras en miwn.net"));
+            link.setURL (juce::URL (smartkeys::license::kAccountUrl));
+            break;
+        }
+        case S::needsInternet:
+            title = u8 ("CONFIRMA TU LICENCIA");
+            text = u8 ("Pasaron más de 30 días sin confirmar tu licencia. Conéctate a internet y toca REINTENTAR (sólo una vez).");
+            keyEditor.setText (manager->getKey(), false);
+            keyEditor.setReadOnly (true);
+            primaryButton.setButtonText (busy ? u8 ("CONFIRMANDO…") : u8 ("REINTENTAR"));
+            secondaryButton.setButtonText (u8 ("IR A MIWN.NET"));
+            link.setButtonText (u8 ("¿Ayuda? info@miwn.net"));
+            link.setURL (juce::URL ("mailto:info@miwn.net"));
+            statusIsError = msg.isNotEmpty();
+            break;
+        case S::checking:
+        case S::needsKey:
+            title = u8 ("ACTIVA SMARTKEYS");
+            text = u8 ("Pega tu llave gratis. La encuentras en miwn.net, en Descargas, entrando con tu cuenta. Sirve en 2 computadoras.");
+            keyEditor.setReadOnly (busy);
+            if (keyEditor.isEmpty() && manager->getKey().isNotEmpty())
+                keyEditor.setText (manager->getKey(), false);
+            primaryButton.setButtonText (busy ? u8 ("ACTIVANDO…") : u8 ("ACTIVAR"));
+            secondaryButton.setButtonText (u8 ("CONSEGUIR MI LLAVE"));
+            link.setButtonText (u8 ("¿No tienes cuenta? Créala gratis en miwn.net"));
+            link.setURL (juce::URL (smartkeys::license::kGetKeyUrl));
+            statusIsError = msg.isNotEmpty();
+            if (state == S::checking && msg.isEmpty())
+                status = u8 ("Confirmando tu licencia…");
+            break;
+    }
+    if (busy && state == S::licensed)
+        status = u8 ("Un momento…");
+    if (state == S::licensed && msg.startsWith (u8 ("¡Listo")))
+        statusIsError = false;
+    else if (state == S::needsKey && msg.startsWith (u8 ("Listo")))
+        statusIsError = false;
+
+    primaryButton.setEnabled (! busy);
+    secondaryButton.setEnabled (! busy);
+    resized();
+    repaint();
+}
+
+void LicensePanel::mouseDown (const juce::MouseEvent& e)
+{
+    if (! getCard().contains (e.getPosition()))
+        close();
+}
+
+bool LicensePanel::keyPressed (const juce::KeyPress& key)
+{
+    if (key == juce::KeyPress::escapeKey)
+    {
+        close();
+        return true;
+    }
+    return true;   // nada pasa a la interfaz de detrás
+}
+
+void LicensePanel::resized()
+{
+    auto card = getCard().reduced (24, 18);
+    card.removeFromTop (78);   // título + texto
+    keyEditor.setBounds (card.removeFromTop (40));
+    card.removeFromTop (30);   // aviso
+    auto buttons = card.removeFromTop (34);
+    primaryButton.setBounds (buttons.removeFromRight (150));
+    buttons.removeFromRight (8);
+    secondaryButton.setBounds (buttons.removeFromRight (juce::jmin (buttons.getWidth(), 220)));
+    card.removeFromTop (12);
+    link.setBounds (card.removeFromTop (20));
+}
+
+void LicensePanel::paint (juce::Graphics& g)
+{
+    g.fillAll (Colours::text.withAlpha (isBlocking() ? 0.62f : 0.38f));
+
+    const auto card = getCard().toFloat();
+    for (int i = 3; i >= 1; --i)
+    {
+        g.setColour (juce::Colours::black.withAlpha (0.05f * (float) (4 - i)));
+        g.fillRoundedRectangle (card.expanded ((float) i * 2.0f).translated (0.0f, 2.0f), 12.0f + (float) i * 2.0f);
+    }
+    g.setColour (Colours::white);
+    g.fillRoundedRectangle (card, 10.0f);
+    g.setColour (Colours::accent);
+    g.fillRoundedRectangle (card.getX(), card.getY(), 40.0f, 3.0f, 1.5f);
+
+    auto area = card.reduced (24.0f, 18.0f);
+    auto top = area.removeFromTop (24.0f);
+    drawMiwnLogo (g, top.removeFromLeft (24.0f));
+    top.removeFromLeft (10.0f);
+    g.setColour (Colours::text);
+    g.setFont (makeFont (14.0f, true).withExtraKerningFactor (0.12f));
+    g.drawText (title, top, juce::Justification::centredLeft, false);
+    area.removeFromTop (8.0f);
+    g.setColour (Colours::label);
+    g.setFont (makeFont (12.0f, true));
+    g.drawFittedText (text, area.removeFromTop (40.0f).toNearestInt(), juce::Justification::topLeft, 3, 0.85f);
+
+    if (status.isNotEmpty())
+    {
+        const auto r = keyEditor.getBounds().toFloat().translated (0.0f, 44.0f).withHeight (22.0f);
+        g.setColour (statusIsError ? Colours::warning : juce::Colour (0xFF12B76A));
+        g.setFont (makeFont (11.5f, true));
+        g.drawFittedText (status, r.toNearestInt(), juce::Justification::centredLeft, 2, 0.8f);
+    }
+}
+
 } // namespace smartkeys::ui
 
 //==============================================================================
@@ -1871,7 +2091,7 @@ SmartKeysAudioProcessorEditor::SmartKeysAudioProcessorEditor (SmartKeysAudioProc
     computerKeyboard = std::make_unique<smartkeys::ComputerKeyboard> (*this);
     computerKeyboard->onNoteKey = [this] (int keyIndex, bool isDown) { onComputerKey (keyIndex, isDown); };
     computerKeyboard->onOctave = [this] (int delta) { computerOctave = juce::jlimit (0, 8, computerOctave + delta); };
-    computerKeyboard->isAllowed = [this] { return ! presetDialog.isVisible(); };   // escribiendo el nombre de un preset
+    computerKeyboard->isAllowed = [this] { return ! presetDialog.isVisible() && ! licensePanel.isVisible(); };   // escribiendo el nombre de un preset
 
    #if JucePlugin_Build_Standalone
     // En la app Standalone JUCE silencia la entrada por defecto "para evitar
@@ -1891,6 +2111,17 @@ SmartKeysAudioProcessorEditor::SmartKeysAudioProcessorEditor (SmartKeysAudioProc
 
     // Encima de todo: guardar / borrar preset (oculto)
     content.addChildComponent (presetDialog);
+
+    // 2.1: licencia (encima de todo). Sin licencia sale sola y no se puede cerrar; con licencia
+    // se abre tocando el logo de SMARTKEYS.
+    licensePanel.setManager (*license);
+    content.addChildComponent (licensePanel);
+   #if SMARTKEYS_LICENSE_CHECK
+    logoButton.setTooltip (juce::String::fromUTF8 ("Licencia de SmartKeys"));
+    logoButton.setMouseCursor (juce::MouseCursor::PointingHandCursor);
+    logoButton.onClick = [this] { licensePanel.showInfo(); };
+    content.addAndMakeVisible (logoButton);
+   #endif
 
     // Vista SYNTH: la interfaz del instrumento cargado, debajo de la cabecera (oculta en SMARTKEYS)
     addChildComponent (hostedView);
@@ -2156,7 +2387,7 @@ void SmartKeysAudioProcessorEditor::updateSynthView()
 
     // SYNTH si el usuario la eligió y hay instrumento (o se está cambiando por otro estando en
     // SYNTH). Guardar / borrar un preset se hace en la vista SMARTKEYS (al cerrar, vuelve).
-    const bool wanted = audioProcessor.isSynthViewWanted() && ! presetDialog.isVisible();
+    const bool wanted = audioProcessor.isSynthViewWanted() && ! presetDialog.isVisible() && license->isLicensed();
     const bool show = wanted && (status == Status::Loaded || (synthView && status == Status::Loading));
 
     if (show != synthView)
@@ -2273,11 +2504,36 @@ void SmartKeysAudioProcessorEditor::layoutContent()
     strumDirSwitch.setBounds (587, y + 180, 242, 30);
 
     presetDialog.setBounds (0, 0, kWidth, kHeight);
+    licensePanel.setBounds (0, 0, kWidth, kHeight);
+    logoButton.setBounds (12, 8, 190, 42);   // logo + SMARTKEYS FROM MIWN
 }
 
 //==============================================================================
 void SmartKeysAudioProcessorEditor::timerCallback()
 {
+   #if SMARTKEYS_LICENSE_CHECK
+    // 2.1: licencia. Sin ella, la pantalla «Activa SmartKeys» encima de todo (y la vista SMARTKEYS)
+    if (const auto changes = license->getChangeCount(); changes != shownLicenseChange)
+    {
+        const bool wasBlocking = licensePanel.isVisible() && ! licenseWasLicensed;
+        shownLicenseChange = changes;
+        licenseWasLicensed = license->isLicensed();
+        licensePanel.refresh();
+        if (! licenseWasLicensed && ! licensePanel.isVisible())
+        {
+            if (synthView)
+                setSynthView (false);
+            presetDialog.close();
+            licensePanel.setVisible (true);
+            licensePanel.toFront (false);
+            licensePanel.grabKeyboardFocus();
+        }
+        else if (licenseWasLicensed && wasBlocking && license->getMessage().isEmpty())
+        {
+            licensePanel.close();   // se confirmó sola (al abrir): no hace falta mostrar nada
+        }
+    }
+   #endif
     {
         using PortState = smartkeys::ui::ChordPortStatus::State;
         auto state = PortState::Hidden;

@@ -10,7 +10,7 @@ REM       (anade "noinstall" para generar el .exe sin instalarlo)
 REM ============================================================================
 setlocal
 cd /d "%~dp0\.."
-set "VERSION=2.0.4"
+set "VERSION=2.1.0"
 set "SETUP=Installer\Output\SmartKeys-%VERSION%-Windows-Setup.exe"
 
 echo.

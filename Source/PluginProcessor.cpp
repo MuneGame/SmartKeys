@@ -815,6 +815,15 @@ void SmartKeysAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, ju
         return;
     }
 
+    // 2.1: sin licencia activada en esta computadora, SmartKeys no suena ni manda MIDI
+    // (la ventana muestra «Activa SmartKeys»). Sólo se lee un atómico: sin bloqueos.
+    if (! license->isLicensed())
+    {
+        buffer.clear();
+        midiMessages.clear();
+        return;
+    }
+
     // Reloj del bloque (el teclado virtual programa sus notas con él)
     const double blockStartMs = juce::Time::getMillisecondCounterHiRes();
     const double msPerSample = 1000.0 / currentSampleRate;
