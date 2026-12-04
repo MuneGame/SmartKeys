@@ -1,0 +1,300 @@
+In file included from /Users/runner/work/SmartKeys/SmartKeys/build-mic/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm:35:
+/Users/runner/work/SmartKeys/SmartKeys/build-mic/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:61:2: warning: This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored [-W#pragma-messages]
+   61 |  JUCE_COMPILER_WARNING ("This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored")
+      |  ^
+/Users/runner/work/SmartKeys/SmartKeys/build-mic/_deps/juce-src/modules/juce_core/system/juce_PlatformDefs.h:292:38: note: expanded from macro 'JUCE_COMPILER_WARNING'
+  292 |  #define JUCE_COMPILER_WARNING(msg)  _Pragma (JUCE_STRINGIFY (message (msg)))
+      |                                      ^
+<scratch space>:163:2: note: expanded from here
+  163 |  message ("This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored")
+      |  ^
+1 warning generated.
+[73/243] Building CXX object CMakeFiles/SmartKeysTestFx.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
+[74/243] Building CXX object CMakeFiles/SmartKeysTestFx.dir/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o
+[75/243] Building CXX object CMakeFiles/SmartKeysTestFx.dir/_deps/juce-src/modules/juce_core/juce_core.mm.o
+[76/243] Building CXX object CMakeFiles/SmartKeysTestFx.dir/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.o
+[77/243] Linking CXX static library SmartKeysTestSynth_artefacts/Release/libSmartKeysTestSynth_SharedCode.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: SmartKeysTestSynth_artefacts/Release/libSmartKeysTestSynth_SharedCode.a(juce_audio_processors_headless_ara.cpp.o) has no symbols
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: SmartKeysTestSynth_artefacts/Release/libSmartKeysTestSynth_SharedCode.a(juce_audio_processors_headless_lv2_libs.cpp.o) has no symbols
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: SmartKeysTestSynth_artefacts/Release/libSmartKeysTestSynth_SharedCode.a(juce_audio_processors_headless_ara.cpp.o) has no symbols
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: SmartKeysTestSynth_artefacts/Release/libSmartKeysTestSynth_SharedCode.a(juce_audio_processors_headless_lv2_libs.cpp.o) has no symbols
+[78/243] Linking CXX static library SmartKeys_artefacts/Release/libSmartKeys_SharedCode.a
+[79/243] Building VST3 manifest helper for SmartKeys
+-- The CXX compiler identification is AppleClang 17.0.0.17000013
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/runner/work/SmartKeys/SmartKeys/build-mic/vst3_helpers/SmartKeys
+[1/2] Building CXX object CMakeFiles/vst3_helper.dir/Users/runner/work/SmartKeys/SmartKeys/build-mic/_deps/juce-src/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp.o
+[2/2] Linking CXX executable vst3_helper
+[80/243] Building CXX object CMakeFiles/SmartKeysTestFx.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[81/243] Generating SmartKeys_artefacts/JuceLibraryCode/SmartKeys_VST3/PkgInfo
+[82/243] Generating SmartKeysTestSynth_artefacts/JuceLibraryCode/SmartKeysTestSynth_AU/PkgInfo
+[83/243] Building CXX object CMakeFiles/SmartKeys_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[84/243] Building CXX object CMakeFiles/SmartKeys_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[85/243] Building CXX object CMakeFiles/SmartKeys_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[86/243] Building CXX object CMakeFiles/SmartKeys_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[87/243] Building CXX object CMakeFiles/SmartKeys_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+[88/243] Building VST3 manifest helper for SmartKeysTestSynth
+-- The CXX compiler identification is AppleClang 17.0.0.17000013
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/runner/work/SmartKeys/SmartKeys/build-mic/vst3_helpers/SmartKeysTestSynth
+[1/2] Building CXX object CMakeFiles/vst3_helper.dir/Users/runner/work/SmartKeys/SmartKeys/build-mic/_deps/juce-src/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp.o
+[2/2] Linking CXX executable vst3_helper
+[89/243] Building CXX object CMakeFiles/SmartKeys_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+[90/243] Building CXX object CMakeFiles/SmartKeys_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+[91/243] Building CXX object CMakeFiles/SmartKeys_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+[92/243] Building CXX object CMakeFiles/SmartKeys_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+[93/243] Building CXX object CMakeFiles/SmartKeys_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+[94/243] Generating SmartKeysTestSynth_artefacts/JuceLibraryCode/SmartKeysTestSynth_VST3/PkgInfo
+[95/243] Building CXX object CMakeFiles/SmartKeysTestFx.dir/_deps/juce-src/modules/juce_graphics/juce_graphics.mm.o
+[96/243] Building VST3 manifest helper for SmartKeysTestFx
+-- The CXX compiler identification is AppleClang 17.0.0.17000013
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/runner/work/SmartKeys/SmartKeys/build-mic/vst3_helpers/SmartKeysTestFx
+[1/2] Building CXX object CMakeFiles/vst3_helper.dir/Users/runner/work/SmartKeys/SmartKeys/build-mic/_deps/juce-src/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp.o
+[2/2] Linking CXX executable vst3_helper
+[97/243] Building CXX object CMakeFiles/SmartKeysTestFx.dir/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.o
+[98/243] Building CXX object CMakeFiles/SmartKeysTests.dir/Source/SystemMicInput.cpp.o
+[99/243] Building CXX object CMakeFiles/SmartKeysTests.dir/Source/MicPermission_mac.mm.o
+[100/243] Building CXX object CMakeFiles/SmartKeysTests.dir/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
+[101/243] Building CXX object CMakeFiles/SmartKeysTestFx.dir/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o
+[102/243] Linking CXX static library SmartKeysTestFx_artefacts/Release/libSmartKeysTestFx_SharedCode.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: SmartKeysTestFx_artefacts/Release/libSmartKeysTestFx_SharedCode.a(juce_audio_processors_headless_ara.cpp.o) has no symbols
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: SmartKeysTestFx_artefacts/Release/libSmartKeysTestFx_SharedCode.a(juce_audio_processors_headless_lv2_libs.cpp.o) has no symbols
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: SmartKeysTestFx_artefacts/Release/libSmartKeysTestFx_SharedCode.a(juce_audio_processors_headless_ara.cpp.o) has no symbols
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: SmartKeysTestFx_artefacts/Release/libSmartKeysTestFx_SharedCode.a(juce_audio_processors_headless_lv2_libs.cpp.o) has no symbols
+[103/243] Generating SmartKeysTestFx_artefacts/JuceLibraryCode/SmartKeysTestFx_AU/PkgInfo
+[104/243] Generating SmartKeysTestFx_artefacts/JuceLibraryCode/SmartKeysTestFx_VST3/PkgInfo
+[105/243] Building CXX object CMakeFiles/SmartKeysTests.dir/Tests/EngineTests.cpp.o
+[106/243] Building CXX object CMakeFiles/SmartKeysTests.dir/Source/ChordMidiPort.cpp.o
+[107/243] Building CXX object CMakeFiles/SmartKeys_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+[108/243] Building CXX object CMakeFiles/SmartKeysTests.dir/_deps/juce-src/modules/juce_events/juce_events.mm.o
+[109/243] Building CXX object CMakeFiles/SmartKeysLicenseTests.dir/Tests/LicenseTests.cpp.o
+[110/243] Building CXX object CMakeFiles/SmartKeysTests.dir/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o
+[111/243] Building CXX object CMakeFiles/SmartKeysLicenseTests.dir/Source/License.cpp.o
+[112/243] Building C object CMakeFiles/SmartKeysLicenseTests.dir/Source/ThirdParty/monocypher/monocypher-ed25519.c.o
+[113/243] Building CXX object CMakeFiles/SmartKeysLicenseTests.dir/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
+[114/243] Building C object CMakeFiles/SmartKeysLicenseTests.dir/Source/ThirdParty/monocypher/monocypher.c.o
+/Users/runner/work/SmartKeys/SmartKeys/Source/ThirdParty/monocypher/monocypher.c:881:40: warning: implicit conversion loses integer precision: 'u64' (aka 'unsigned long long') to 'u32' (aka 'unsigned int') [-Wshorten-64-to-32]
+  881 |                                         u32  index     = lane * lane_size + (u32)ref;
+      |                                              ~~~~~       ~~~~~~~~~~~~~~~~~^~~~~~~~~~
+1 warning generated.
+[115/243] Building CXX object CMakeFiles/SmartKeysTests.dir/_deps/juce-src/modules/juce_dsp/juce_dsp.mm.o
+[116/243] Building CXX object CMakeFiles/SmartKeysTestSynth_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[117/243] Building CXX object CMakeFiles/SmartKeysTestSynth_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[118/243] Building CXX object CMakeFiles/SmartKeysTestSynth_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[119/243] Building CXX object CMakeFiles/SmartKeysTestSynth_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[120/243] Building CXX object CMakeFiles/SmartKeysTestSynth_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+[121/243] Building CXX object CMakeFiles/SmartKeysTests.dir/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o
+[122/243] Building CXX object CMakeFiles/SmartKeysLicenseTests.dir/_deps/juce-src/modules/juce_events/juce_events.mm.o
+[123/243] Building CXX object CMakeFiles/SmartKeysTestSynth_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+[124/243] Building CXX object CMakeFiles/SmartKeysTestSynth_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+[125/243] Building CXX object CMakeFiles/SmartKeysTestSynth_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+[126/243] Building CXX object CMakeFiles/SmartKeysTestSynth_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+[127/243] Building CXX object CMakeFiles/SmartKeysTestSynth_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[128/243] Building CXX object CMakeFiles/SmartKeysTestSynth_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[129/243] Building CXX object CMakeFiles/SmartKeysTestSynth_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[130/243] Building CXX object CMakeFiles/SmartKeysTestSynth_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[131/243] Building CXX object CMakeFiles/SmartKeysTestSynth_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+[132/243] Building CXX object CMakeFiles/SmartKeysTestSynth_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+[133/243] Building CXX object CMakeFiles/SmartKeysTestSynth_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+[134/243] Building CXX object CMakeFiles/SmartKeysTestSynth_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+[135/243] Building CXX object CMakeFiles/SmartKeysTestSynth_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+[136/243] Building CXX object CMakeFiles/SmartKeysTestSynth_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+[137/243] Building CXX object CMakeFiles/SmartKeysTestSynth_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+[138/243] Building CXX object CMakeFiles/SmartKeysTestFx_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[139/243] Building CXX object CMakeFiles/SmartKeysTestFx_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[140/243] Building CXX object CMakeFiles/SmartKeysTestFx_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[141/243] Building CXX object CMakeFiles/SmartKeysTestFx_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[142/243] Building CXX object CMakeFiles/SmartKeysTestFx_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+[143/243] Building CXX object CMakeFiles/SmartKeysTests.dir/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.o
+[144/243] Building CXX object CMakeFiles/SmartKeysTestSynth_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+[145/243] Building CXX object CMakeFiles/SmartKeysTestFx_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+[146/243] Building CXX object CMakeFiles/SmartKeysTests.dir/_deps/juce-src/modules/juce_core/juce_core.mm.o
+[147/243] Building CXX object CMakeFiles/SmartKeysTestFx_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+[148/243] Building CXX object CMakeFiles/SmartKeysTestFx_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+[149/243] Building CXX object CMakeFiles/SmartKeysTestFx_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+[150/243] Building CXX object CMakeFiles/SmartKeysTestFx_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[151/243] Building CXX object CMakeFiles/SmartKeysTestFx_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[152/243] Building CXX object CMakeFiles/SmartKeysTestFx_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[153/243] Building CXX object CMakeFiles/SmartKeysTestFx_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[154/243] Building CXX object CMakeFiles/SmartKeysTestFx_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+[155/243] Building CXX object CMakeFiles/SmartKeysTestFx_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+[156/243] Building CXX object CMakeFiles/SmartKeysTestFx_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+[157/243] Building CXX object CMakeFiles/SmartKeysTestFx_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+[158/243] Building CXX object CMakeFiles/SmartKeysTestFx_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+[159/243] Building CXX object CMakeFiles/SmartKeysTestFx_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+[160/243] Building CXX object CMakeFiles/SmartKeysTestFx_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+[161/243] Building CXX object CMakeFiles/SmartKeysTestFx_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+[162/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/Tests/CatalogTests.cpp.o
+[163/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/Source/PluginCatalog.cpp.o
+[164/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/Source/Presets.cpp.o
+[165/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/Source/HostedInstrument.cpp.o
+[166/243] Building CXX object CMakeFiles/SmartKeysLicenseTests.dir/_deps/juce-src/modules/juce_core/juce_core.mm.o
+[167/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/Source/HostingMac.mm.o
+[168/243] Building CXX object CMakeFiles/SmartKeysTestSynth_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+[169/243] Building CXX object CMakeFiles/SmartKeysTestFx_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+[170/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
+[171/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.o
+[172/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
+[173/243] Building C object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[174/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm.o
+[175/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
+[176/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
+[177/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
+[178/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_events/juce_events.mm.o
+[179/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[180/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[181/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm.o
+[182/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm.o
+[183/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o
+[184/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_core/juce_core.mm.o
+[185/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.o
+[186/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
+[187/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/Tests/EditorTests.cpp.o
+[188/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[189/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.o
+[190/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_graphics/juce_graphics.mm.o
+[191/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/Source/ComputerKeyboard.cpp.o
+[192/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/Source/ComputerKeyboard_mac.mm.o
+[193/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/Tests/EditorTests_mac.mm.o
+/Users/runner/work/SmartKeys/SmartKeys/Tests/EditorTests_mac.mm:46:6: warning: no previous prototype for function 'prepareApplication' [-Wmissing-prototypes]
+   46 | void prepareApplication()
+      |      ^
+/Users/runner/work/SmartKeys/SmartKeys/Tests/EditorTests_mac.mm:46:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   46 | void prepareApplication()
+      | ^
+      | static 
+/Users/runner/work/SmartKeys/SmartKeys/Tests/EditorTests_mac.mm:54:6: warning: no previous prototype for function 'click' [-Wmissing-prototypes]
+   54 | bool click (juce::Component& inWindow, juce::Point<int> screenPosition)
+      |      ^
+/Users/runner/work/SmartKeys/SmartKeys/Tests/EditorTests_mac.mm:54:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   54 | bool click (juce::Component& inWindow, juce::Point<int> screenPosition)
+      | ^
+      | static 
+/Users/runner/work/SmartKeys/SmartKeys/Tests/EditorTests_mac.mm:107:6: warning: no previous prototype for function 'key' [-Wmissing-prototypes]
+  107 | bool key (juce::Component& inWindow, char c, bool isDown)
+      |      ^
+/Users/runner/work/SmartKeys/SmartKeys/Tests/EditorTests_mac.mm:107:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  107 | bool key (juce::Component& inWindow, char c, bool isDown)
+      | ^
+      | static 
+/Users/runner/work/SmartKeys/SmartKeys/Tests/EditorTests_mac.mm:122:5: warning: no previous prototype for function 'visibleWindows' [-Wmissing-prototypes]
+  122 | int visibleWindows()
+      |     ^
+/Users/runner/work/SmartKeys/SmartKeys/Tests/EditorTests_mac.mm:122:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  122 | int visibleWindows()
+      | ^
+      | static 
+/Users/runner/work/SmartKeys/SmartKeys/Tests/EditorTests_mac.mm:136:6: warning: no previous prototype for function 'runKeyboardUnitTests' [-Wmissing-prototypes]
+  136 | void runKeyboardUnitTests (const std::function<void (bool, const char*)>& check)
+      |      ^
+/Users/runner/work/SmartKeys/SmartKeys/Tests/EditorTests_mac.mm:136:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  136 | void runKeyboardUnitTests (const std::function<void (bool, const char*)>& check)
+      | ^
+      | static 
+5 warnings generated.
+[194/243] Building CXX object CMakeFiles/SmartKeysCatalogTests.dir/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o
+[195/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
+[196/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.o
+[197/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
+[198/243] Building C object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[199/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
+[200/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm.o
+[201/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
+[202/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
+[203/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_events/juce_events.mm.o
+[204/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[205/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[206/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm.o
+[207/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm.o
+[208/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o
+[209/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_core/juce_core.mm.o
+[210/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.o
+[211/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
+[212/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[213/243] Building CXX object CMakeFiles/SmartKeysHostTests.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[214/243] Building CXX object CMakeFiles/SmartKeysHostTests.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[215/243] Building CXX object CMakeFiles/SmartKeysHostTests.dir/Tests/MacActivity.mm.o
+[216/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.o
+[217/243] Building CXX object CMakeFiles/SmartKeysHostTests.dir/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
+[218/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_graphics/juce_graphics.mm.o
+[219/243] Building CXX object CMakeFiles/SmartKeysHostTests.dir/Tests/HostTests.cpp.o
+/Users/runner/work/SmartKeys/SmartKeys/Tests/HostTests.cpp:1840:46: warning: implicit conversion loses floating-point precision: 'double' to 'float' [-Wimplicit-float-conversion]
+ 1840 |         daw = host.runRealtime (1.2, 261.63, 0.3);
+      |                    ~~~~~~~~~~~               ^~~
+/Users/runner/work/SmartKeys/SmartKeys/Tests/HostTests.cpp:1938:5: warning: '~PortTap' overrides a destructor but is not marked 'override' [-Winconsistent-missing-destructor-override]
+ 1938 |     ~PortTap()
+      |     ^
+/Users/runner/work/SmartKeys/SmartKeys/build-mic/_deps/juce-src/modules/juce_audio_devices/midi_io/juce_MidiDevices.h:270:13: note: overridden virtual function is here
+  270 |     virtual ~MidiInputCallback()  = default;
+      |             ^
+/Users/runner/work/SmartKeys/SmartKeys/Tests/HostTests.cpp:135:26: warning: unused variable 'gProcessAllocations' [-Wunused-variable]
+  135 | static std::atomic<long> gProcessAllocations { 0 };
+      |                          ^~~~~~~~~~~~~~~~~~~
+/Users/runner/work/SmartKeys/SmartKeys/Tests/HostTests.cpp:2013:10: warning: private field 'offset' is not used [-Wunused-private-field]
+ 2013 |     long offset = 0;
+      |          ^
+4 warnings generated.
+[220/243] Building CXX object CMakeFiles/SmartKeysEditorTests.dir/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o
+[221/243] Building CXX object CMakeFiles/SmartKeysHostTests.dir/_deps/juce-src/modules/juce_events/juce_events.mm.o
+[222/243] Building CXX object CMakeFiles/SmartKeysMicProbe.dir/Tests/MicProbe.cpp.o
+/Users/runner/work/SmartKeys/SmartKeys/Tests/MicProbe.cpp:200:33: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  200 |           && (after.nominalRate != before.nominalRate || after.bufferFrames != before.bufferFrames))
+      |               ~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~
+/Users/runner/work/SmartKeys/SmartKeys/Tests/MicProbe.cpp:134:24: warning: variable 'updates' set but not used [-Wunused-but-set-variable]
+  134 |     int freqCount = 0, updates = 0;
+      |                        ^
+2 warnings generated.
+[223/243] Building CXX object CMakeFiles/SmartKeysMicProbe.dir/Source/SystemMicInput.cpp.o
+[224/243] Building CXX object CMakeFiles/SmartKeysMicProbe.dir/Source/MicPermission_mac.mm.o
+[225/243] Building CXX object CMakeFiles/SmartKeysMicProbe.dir/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
+[226/243] Building CXX object CMakeFiles/SmartKeysHostTests.dir/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o
+[227/243] Building CXX object CMakeFiles/SmartKeysHostTests.dir/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o
+[228/243] Linking CXX executable SmartKeysTests_artefacts/Release/SmartKeysTests
+[229/243] Linking CXX executable SmartKeysLicenseTests_artefacts/Release/SmartKeysLicenseTests
+[230/243] Linking CXX CFBundle shared module SmartKeysTestSynth_artefacts/Release/AU/SmartKeysTestSynth.component/Contents/MacOS/SmartKeysTestSynth
+[231/243] Linking CXX CFBundle shared module SmartKeysTestSynth_artefacts/Release/VST3/SmartKeysTestSynth.vst3/Contents/MacOS/SmartKeysTestSynth
+/Users/runner/work/SmartKeys/SmartKeys/build-mic/SmartKeysTestSynth_artefacts/Release/VST3/SmartKeysTestSynth.vst3: code object is not signed at all
+In architecture: x86_64
+-- Replacing invalid signature with ad-hoc signature
+removing moduleinfo.json
+creating /Users/runner/work/SmartKeys/SmartKeys/build-mic/SmartKeysTestSynth_artefacts/Release/VST3/SmartKeysTestSynth.vst3/Contents/Resources/moduleinfo.json
+[232/243] Linking CXX CFBundle shared module SmartKeysTestFx_artefacts/Release/AU/SmartKeysTestFx.component/Contents/MacOS/SmartKeysTestFx
+[233/243] Linking CXX CFBundle shared module SmartKeysTestFx_artefacts/Release/VST3/SmartKeysTestFx.vst3/Contents/MacOS/SmartKeysTestFx
+/Users/runner/work/SmartKeys/SmartKeys/build-mic/SmartKeysTestFx_artefacts/Release/VST3/SmartKeysTestFx.vst3: code object is not signed at all
+In architecture: x86_64
+-- Replacing invalid signature with ad-hoc signature
+removing moduleinfo.json
+creating /Users/runner/work/SmartKeys/SmartKeys/build-mic/SmartKeysTestFx_artefacts/Release/VST3/SmartKeysTestFx.vst3/Contents/Resources/moduleinfo.json
+[234/243] Linking CXX executable SmartKeysCatalogTests_artefacts/Release/SmartKeysCatalogTests
+[235/243] Linking CXX executable SmartKeysEditorTests_artefacts/Release/SmartKeysEditorTests
+[236/243] Building CXX object CMakeFiles/SmartKeysMicProbe.dir/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o
+[237/243] Building CXX object CMakeFiles/SmartKeysHostTests.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
+[238/243] Building CXX object CMakeFiles/SmartKeysHostTests.dir/_deps/juce-src/modules/juce_core/juce_core.mm.o
+[239/243] Linking CXX executable SmartKeysHostTests_artefacts/Release/SmartKeysHostTests
+[240/243] Building CXX object CMakeFiles/SmartKeysMicProbe.dir/_deps/juce-src/modules/juce_core/juce_core.mm.o
+[241/243] Linking CXX executable SmartKeysMicProbe_artefacts/Release/SmartKeysMicProbe
+[242/243] Linking CXX CFBundle shared module SmartKeys_artefacts/Release/VST3/SmartKeys.vst3/Contents/MacOS/SmartKeys
+/Users/runner/work/SmartKeys/SmartKeys/build-mic/SmartKeys_artefacts/Release/VST3/SmartKeys.vst3: code object is not signed at all
+In architecture: x86_64
+-- Replacing invalid signature with ad-hoc signature
+removing moduleinfo.json
+creating /Users/runner/work/SmartKeys/SmartKeys/build-mic/SmartKeys_artefacts/Release/VST3/SmartKeys.vst3/Contents/Resources/moduleinfo.json
